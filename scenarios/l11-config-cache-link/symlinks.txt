@@ -1,0 +1,2 @@
+# path<TAB>link target (stored as a Git symbolic link)
+bootstrap/cache/config.php	../../fixture-config-cache.php

@@ -1,0 +1,2 @@
+# Paths removed from the release (one per line).
+public

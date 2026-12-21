@@ -1,0 +1,24 @@
+# branch	base (src/<base>)	overlays (scenarios/<name>, in order; - for none)	parent branch (- for none)	description
+proc/base	process	process-bin	-	Process Manager site, first release
+proc/next	process	process-bin,proc-next	proc/base	Process Manager site, a new release (P4)
+proc/broken	process	process-bin,proc-broken	proc/next	Process Manager site, failing release (P5)
+proc/live	process	process-bin	-	Branch the process site follows; move it with scripts/advance.sh
+l11/base	laravel11	process-bin	-	Laravel 11 with all migrations of the project (L5)
+l11/no-migration	laravel11	process-bin,l11-no-migration	l11/base	Code change without a migration
+l11/new-migration	laravel11	process-bin,l11-new-migration	l11/base	One pending migration (L6, N1-N5)
+l11/new-migration-2	laravel11	process-bin,l11-new-migration,l11-new-migration-2	l11/new-migration	Second migration after an approval (N4)
+l11/failing-migration	laravel11	process-bin,l11-failing-migration	l11/base	Migration fails at once (N6)
+l11/partial-failure	laravel11	process-bin,l11-partial-failure	l11/base	Migration changes the database in part, then fails (M6)
+l11/long-name	laravel11	process-bin,l11-long-name	l11/base	Migration name longer than 70 characters (M1)
+l11/slow-migration	laravel11	process-bin,l11-slow-migration	l11/base	Migration that runs 120 s (M7, B9)
+l11/status-noise	laravel11	process-bin,l11-status-noise	l11/base	Unexpected line in migrate:status (M2)
+l11/custom-connection	laravel11	process-bin,l11-connections,l11-new-migration	l11/base	Custom connection name with a pending migration
+l11/multi-connection	laravel11	process-bin,l11-connections,l11-multi-connection	l11/base	Migration on a second connection
+l11/config-cache-link	laravel11	process-bin,l11-new-migration,l11-config-cache-link	l11/base	Cached configuration is a link in Git (M4)
+l11/config-cache-moves	laravel11	process-bin,l11-new-migration,l11-config-cache-moves	l11/base	Cached configuration changes during status (M5)
+l11/broken-composer	laravel11	process-bin,l11-broken-composer	l11/base	Invalid composer.json (P5, S7)
+l11/bad-dependency	laravel11	process-bin,l11-bad-dependency	l11/base	Missing PHP extension required by Composer
+l11/public-storage-dir	laravel11	process-bin,l11-public-storage-dir	l11/base	Real public/storage folder (L12)
+l11/sqlite	laravel11	process-bin,l11-sqlite	l11/base	SQLite file in Git (L11, B15)
+l11/live	laravel11	process-bin	-	Branch the Laravel 11 site follows; move it with scripts/advance.sh
+l10/base	laravel10	-	-	Laravel 10 (L15)
