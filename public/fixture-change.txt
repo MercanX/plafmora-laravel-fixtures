@@ -1,0 +1,1 @@
+A code change without any migration (scenario l11/no-migration).
