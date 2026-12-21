@@ -62,6 +62,38 @@ return [
             ]) : [],
         ],
 
+        // Fixture connections (custom name and second database). Their
+        // settings come from ENV; no value is written here.
+        'fixture_main' => [
+            'driver' => 'mysql',
+            'host' => env('FIXTURE_DB_HOST', '127.0.0.1'),
+            'port' => env('FIXTURE_DB_PORT', '3306'),
+            'database' => env('FIXTURE_DB_DATABASE', 'plf_fx_main'),
+            'username' => env('FIXTURE_DB_USERNAME', 'plf_fx_main'),
+            'password' => env('FIXTURE_DB_PASSWORD', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+        ],
+
+        'fixture_second' => [
+            'driver' => 'mysql',
+            'host' => env('FIXTURE2_DB_HOST', '127.0.0.1'),
+            'port' => env('FIXTURE2_DB_PORT', '3306'),
+            'database' => env('FIXTURE2_DB_DATABASE', 'plf_fx_second'),
+            'username' => env('FIXTURE2_DB_USERNAME', 'plf_fx_second'),
+            'password' => env('FIXTURE2_DB_PASSWORD', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
